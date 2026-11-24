@@ -54,6 +54,8 @@ const unsigned long T_ULTRA_US      = 8000;        // timeout del eco (~137 cm)
 
 // ---------- máquina de estados ----------
 enum Estado { REPOSO, ESPERANDO_NFC, ABRIENDO, ESPERANDO_PASO, CERRANDO, REABRIENDO, ENFRIAR };
+// Los tipos propios van ARRIBA: el Arduino IDE genera los prototipos de las funciones antes del primer código.
+enum Resp { SALE, FALTA_PLACA, DENEGADO, SIN_RED };  // resultado de preguntar a Flask si deja salir
 Estado estado = REPOSO;
 unsigned long tEstado = 0;
 unsigned long tSensor = 0, tReporte = 0, tWifi = 0, tProximaLectura = 0;
@@ -143,7 +145,6 @@ void solicitarLectura() {
 }
 
 // Resultado de preguntar a Flask si deja salir
-enum Resp { SALE, FALTA_PLACA, DENEGADO, SIN_RED };
 Resp pedirSalida(const String& uidHex) {
   JsonDocument doc;
   doc["uid"] = uidHex;
